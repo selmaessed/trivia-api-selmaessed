@@ -1,34 +1,33 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react"
+import "./App.css" // tämä on tärkeä, luodaan sinne CSS
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [question, setQuestion] = useState(
+    "Click the button to get a trivia question!"
+  )
+
+  const fetchTrivia = async () => {
+    try {
+      const response = await fetch("https://opentdb.com/api.php?amount=1")
+
+      if (response.status === 429) {
+        setQuestion("Please try again in a moment.")
+        return
+      }
+
+      const data = await response.json()
+      setQuestion(data.results[0].question)
+    } catch (error) {
+      setQuestion("Something went wrong.")
+    }
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className="container">
+      <h1>Trivia Question</h1>
+      <p dangerouslySetInnerHTML={{ __html: question }}></p>
+      <button onClick={fetchTrivia}>Get Trivia Question</button>
+    </div>
   )
 }
 
