@@ -1,5 +1,5 @@
 import { useState } from "react"
-import "./App.css" // tämä on tärkeä, luodaan sinne CSS
+import "./App.css"
 
 function App() {
   const [question, setQuestion] = useState(
@@ -17,7 +17,7 @@ function App() {
 
       const data = await response.json()
       setQuestion(data.results[0].question)
-    } catch (error) {
+    } catch {
       setQuestion("Something went wrong.")
     }
   }
